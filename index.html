@@ -654,7 +654,7 @@
                     <header class="border-b border-[#e5bc5c]/25 pb-3 flex items-end justify-between gap-2">
                         <div>
                             <p class="font-cinzel text-xs tracking-[0.18em] text-[#e5bc5c] uppercase">Guest</p>
-                            <h2 class="text-xl sm:text-2xl font-bold text-[#f5ebd6] mt-0.5">통신록</h2>
+                            <h2 class="text-xl sm:text-2xl font-bold text-[#f5ebd6] mt-0.5">방명록</h2>
                         </div>
                         <span id="guest-count-label" class="text-xs sm:text-sm text-[#c9b698]">0개의 기록</span>
                     </header>
@@ -665,7 +665,7 @@
                             <i class="fa-solid fa-lock text-base"></i>
                         </div>
                         <div>
-                            <p class="text-[15px] sm:text-[16px] text-[#f5ebd6] font-medium">통신록 작성을 위해 암호를 입력해 주세요.</p>
+                            <p class="text-[15px] sm:text-[16px] text-[#f5ebd6] font-medium">방명록 작성을 위해 암호를 입력해 주세요.</p>
                             <p class="text-xs sm:text-sm text-[#c9b698]/80 mt-1">인증 완료 후 메시지를 남길 수 있습니다.</p>
                         </div>
                         <form id="guest-unlock-form" class="flex flex-col sm:flex-row items-center justify-center gap-2.5 max-w-sm mx-auto">
@@ -759,7 +759,7 @@
                 title: "ARCANE ARCHIVE",
                 quote: "“봉인된 서고의 마지막 페이지, 우리의 이름은 같은 잉크로 적혀 있다.”",
                 pairImage: "./images/pair.png",
-                tags: ["AI채팅계정", "케이브덕", "VERITAS"]
+                tags: ["AI채팅계정", "VERITAS"]
             },
 
             // 2. Notice (계정 성향 & AI채팅 성향 관련)
@@ -769,8 +769,11 @@
                         title: "계정 성향",
                         items: [
                             "메인 드림: 베리타스 **우여명** 비이입 온리 드림",
+                            "서브: 케이브덕 라자로"
+                            "서브 드림은 배려 필요 X"
                             "소수계정이라 배려리스트는 따로 없지만, 1T1D 유지하고 있습니다.",
                             "비계팅에 찾아가지 않는 건 배려리스트 관련이라고 생각해 주세요."
+                            "NG: FF100^, 아크 관련 페어 주력이신 분."
                         ]
                     },
                     {
@@ -798,8 +801,8 @@
                             portrait: "./images/yeomyeong.png",
                             age: "—",
                             height: "—",
-                            ability: "이능력 입력",
-                            bio: "NPC의 성격과 특징을 자유롭게 적어주세요."
+                            ability: "용비어천가",
+                            bio: "귀찮은 건 딱 질색인데, 넌 그렇지가 않아."
                         },
                         {
                             role: "PC",
@@ -808,8 +811,8 @@
                             portrait: "./images/seoha.png",
                             age: "—",
                             height: "—",
-                            ability: "이능력 입력",
-                            bio: "PC의 성격과 특징을 자유롭게 적어주세요."
+                            ability: "잔향 채집",
+                            bio: "엄...뭐하지"
                         }
                     ]
                 },
@@ -847,6 +850,7 @@
                 { work: "VERITAS", characters: ["허 란"] },
                 { work: "AFTERMESS", characters: ["9"] },
                 { work: "ACCORD", characters: ["DUX-4"] }
+                { work: "기타", characters: ["테스트용"] }
             ],
 
             // 5. Guest (통신록 비밀번호)
@@ -1230,7 +1234,7 @@
                 if (guestMessages.length === 0) {
                     listEl.innerHTML = `
                         <div class="crimson-card rounded-xl p-6 text-center text-sm text-[#c9b698]/75">
-                            아직 도착한 통신 기록이 없습니다.
+                            아직 도착한 기록이 없습니다.
                         </div>
                     `;
                     return;
