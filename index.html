@@ -1,0 +1,1380 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crimson Archive — Dream Homepage</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Cinzel, Noto Serif KR, Gowun Batang -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Gowun+Batang:wght@400;700&family=Noto+Serif+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-deep: #0f0406;
+            --bg-velvet: #18070b;
+            --bg-card: #220a10;
+            --bg-elevated: #2d0e16;
+            --gold-main: #e5bc5c;
+            --gold-bright: #f3d689;
+            --gold-muted: #b88c32;
+            --text-ivory: #f5ebd6;
+            --text-parchment: #c9b698;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-deep);
+            color: var(--text-ivory);
+            font-family: 'Gowun Batang', 'Noto Serif KR', Georgia, serif;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            background-image:
+                radial-gradient(circle at 18% 15%, rgba(112, 22, 40, 0.28) 0%, transparent 48%),
+                radial-gradient(circle at 82% 85%, rgba(92, 16, 32, 0.25) 0%, transparent 50%),
+                linear-gradient(180deg, #0f0406 0%, #16060a 50%, #0d0305 100%);
+            min-height: 100vh;
+        }
+
+        .font-cinzel {
+            font-family: 'Cinzel', Georgia, serif;
+        }
+
+        .font-serif-kr {
+            font-family: 'Noto Serif KR', 'Gowun Batang', serif;
+        }
+
+        /* 은은한 고서적 종이 질감 오버레이 */
+        .paper-grain {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.04;
+            background-image: radial-gradient(rgba(243, 214, 137, 0.7) 0.5px, transparent 0.5px);
+            background-size: 6px 6px;
+        }
+
+        /* 배경 부유 금빛 에테르 입자 */
+        .ether-dot {
+            position: absolute;
+            border-radius: 9999px;
+            background: radial-gradient(circle, rgba(243, 214, 137, 0.95) 0%, rgba(229, 188, 92, 0) 70%);
+            pointer-events: none;
+            animation: floatEther var(--dur, 12s) ease-in-out infinite;
+            animation-delay: var(--delay, 0s);
+        }
+
+        /* 커스텀 스크롤바 */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #130508;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(229, 188, 92, 0.35);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(229, 188, 92, 0.65);
+        }
+
+        /* 공통 크림슨 카드 스타일 */
+        .crimson-card {
+            background: linear-gradient(155deg, rgba(45, 14, 22, 0.88) 0%, rgba(24, 7, 11, 0.95) 100%);
+            border: 1px solid rgba(229, 188, 92, 0.32);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.52), inset 0 0 0 1px rgba(229, 188, 92, 0.08);
+        }
+
+        /* =========================================================
+           1. 서고 인증 로딩 화면
+           ========================================================= */
+        #auth-loader {
+            transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.65s ease;
+        }
+        #auth-loader.is-hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        /* =========================================================
+           2. 초기 화면 컴팩트 가로형 표지 (모바일에서도 가로 2컬럼 유지)
+           ========================================================= */
+        .cover-shell {
+            width: 92vw;
+            max-width: 720px;
+            margin: 0 auto;
+        }
+
+        .cover-card {
+            display: grid;
+            grid-template-columns: 40% 60%;
+            background: linear-gradient(145deg, #240b11 0%, #16060a 58%, #1d080d 100%);
+            border: 1px solid rgba(229, 188, 92, 0.52);
+            box-shadow:
+                0 24px 60px rgba(0, 0, 0, 0.78),
+                0 0 36px rgba(229, 188, 92, 0.08),
+                inset 0 0 0 3px rgba(15, 4, 6, 0.88),
+                inset 0 0 0 4px rgba(229, 188, 92, 0.24);
+        }
+
+        /* 직사각형 페어 액자 + 아스트롤라베 후광 & 빛 스윕 이펙트 */
+        .pair-stage {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .astrolabe-outer {
+            position: absolute;
+            width: 132%;
+            max-width: 300px;
+            aspect-ratio: 1 / 1;
+            pointer-events: none;
+            opacity: 0.55;
+            filter: drop-shadow(0 0 10px rgba(229, 188, 92, 0.35));
+            animation: spinSlow 44s linear infinite;
+        }
+
+        .astrolabe-inner {
+            position: absolute;
+            width: 112%;
+            max-width: 256px;
+            aspect-ratio: 1 / 1;
+            pointer-events: none;
+            opacity: 0.4;
+            animation: spinReverse 30s linear infinite;
+        }
+
+        .pair-frame {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 225px;
+            aspect-ratio: 3 / 4;
+            padding: 5px;
+            border-radius: 8px;
+            background: linear-gradient(145deg, #32121a, #150509);
+            border: 1px solid rgba(229, 188, 92, 0.78);
+            animation: pulseAura 4.5s ease-in-out infinite;
+        }
+
+        .pair-frame-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            border-radius: 4px;
+            overflow: hidden;
+            background: #120407;
+        }
+
+        .pair-frame-inner::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 3;
+            pointer-events: none;
+            background: linear-gradient(
+                115deg,
+                transparent 28%,
+                rgba(243, 214, 137, 0.22) 48%,
+                rgba(255, 246, 218, 0.32) 50%,
+                rgba(243, 214, 137, 0.18) 52%,
+                transparent 72%
+            );
+            transform: translateX(-145%);
+            animation: shimmerSweep 5.8s ease-in-out infinite;
+        }
+
+        .pair-frame-inner::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            pointer-events: none;
+            background: radial-gradient(circle at center, transparent 58%, rgba(15, 4, 6, 0.5) 100%);
+        }
+
+        /* 표지 진입 버튼 */
+        .cover-nav-btn {
+            background: rgba(24, 7, 11, 0.78);
+            border: 1px solid rgba(229, 188, 92, 0.38);
+            color: var(--text-ivory);
+            transition: all 0.22s ease;
+        }
+        .cover-nav-btn:hover {
+            background: rgba(229, 188, 92, 0.14);
+            border-color: var(--gold-bright);
+            color: var(--gold-bright);
+            box-shadow: 0 0 16px rgba(229, 188, 92, 0.2);
+            transform: translateY(-1px);
+        }
+
+        /* =========================================================
+           3. 하위 탭 워크스페이스 (데스크톱 좌측 레일 / 모바일 상단 탭)
+           ========================================================= */
+        .workspace-shell {
+            width: 96vw;
+            max-width: 920px;
+            margin: 0 auto;
+        }
+
+        .rail-btn {
+            border-left: 2px solid transparent;
+            color: var(--text-parchment);
+            transition: all 0.2s ease;
+        }
+        .rail-btn:hover {
+            color: var(--text-ivory);
+            background: rgba(229, 188, 92, 0.08);
+        }
+        .rail-btn.is-active {
+            color: var(--gold-bright);
+            border-left-color: var(--gold-main);
+            background: linear-gradient(90deg, rgba(229, 188, 92, 0.16) 0%, transparent 100%);
+        }
+
+        .mobile-tab-btn {
+            border-bottom: 2px solid transparent;
+            color: var(--text-parchment);
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+        .mobile-tab-btn.is-active {
+            color: var(--gold-bright);
+            border-bottom-color: var(--gold-main);
+            background: rgba(229, 188, 92, 0.1);
+        }
+
+        .pair-switch-btn {
+            border: 1px solid rgba(229, 188, 92, 0.35);
+            color: var(--text-parchment);
+            background: rgba(24, 7, 11, 0.7);
+            transition: all 0.2s ease;
+        }
+        .pair-switch-btn.is-active {
+            border-color: var(--gold-bright);
+            color: #16060a;
+            background: linear-gradient(135deg, #f3d689 0%, #d4a442 100%);
+            font-weight: 700;
+            box-shadow: 0 0 16px rgba(229, 188, 92, 0.3);
+        }
+
+        /* 애니메이션 */
+        @keyframes spinSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        @keyframes spinReverse {
+            from { transform: rotate(360deg); }
+            to { transform: rotate(0deg); }
+        }
+        @keyframes pulseAura {
+            0%, 100% {
+                box-shadow:
+                    0 12px 30px rgba(0, 0, 0, 0.72),
+                    0 0 18px rgba(229, 188, 92, 0.18),
+                    inset 0 0 0 2px rgba(15, 4, 6, 0.85),
+                    inset 0 0 0 3px rgba(229, 188, 92, 0.28);
+            }
+            50% {
+                box-shadow:
+                    0 14px 34px rgba(0, 0, 0, 0.78),
+                    0 0 32px rgba(229, 188, 92, 0.38),
+                    inset 0 0 0 2px rgba(15, 4, 6, 0.85),
+                    inset 0 0 0 3px rgba(243, 214, 137, 0.52);
+            }
+        }
+        @keyframes shimmerSweep {
+            0%, 58% { transform: translateX(-145%); }
+            100% { transform: translateX(145%); }
+        }
+        @keyframes floatEther {
+            0% { transform: translateY(0) translateX(0) scale(0.8); opacity: 0; }
+            25% { opacity: var(--op, 0.5); }
+            75% { opacity: var(--op, 0.4); }
+            100% { transform: translateY(-68px) translateX(16px) scale(1.15); opacity: 0; }
+        }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-up {
+            animation: fadeUp 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+    </style>
+</head>
+<body class="relative flex items-center justify-center min-h-screen py-5 px-2 sm:p-6">
+
+    <!-- 배경 질감 & 금빛 에테르 입자 -->
+    <div class="paper-grain" aria-hidden="true"></div>
+    <div id="ether-particles" class="fixed inset-0 pointer-events-none z-0 overflow-hidden" aria-hidden="true"></div>
+
+    <!-- =========================================================
+         1. 서고 인증 로딩 오버레이
+         ========================================================= -->
+    <div id="auth-loader" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#0f0406] px-6 cursor-pointer select-none">
+        <div class="relative flex items-center justify-center w-36 h-36 sm:w-44 sm:h-44 mb-6">
+            <svg class="w-full h-full text-[#e5bc5c] drop-shadow-[0_0_16px_rgba(229,188,92,0.45)]" style="animation: spinSlow 14s linear infinite;" viewBox="0 0 200 200" fill="none" stroke="currentColor" aria-hidden="true">
+                <circle cx="100" cy="100" r="92" stroke-width="0.9" stroke-dasharray="4 4" opacity="0.75"></circle>
+                <circle cx="100" cy="100" r="82" stroke-width="1.2"></circle>
+                <polygon points="100,18 171,141 29,141" stroke-width="0.85" opacity="0.65"></polygon>
+                <polygon points="100,182 29,59 171,59" stroke-width="0.85" opacity="0.65"></polygon>
+                <circle cx="100" cy="18" r="3" fill="currentColor"></circle>
+                <circle cx="100" cy="182" r="3" fill="currentColor"></circle>
+                <circle cx="18" cy="100" r="3" fill="currentColor"></circle>
+                <circle cx="182" cy="100" r="3" fill="currentColor"></circle>
+            </svg>
+            <svg class="absolute w-24 h-24 sm:w-28 sm:h-28 text-[#f3d689]" style="animation: spinReverse 9s linear infinite;" viewBox="0 0 120 120" fill="none" stroke="currentColor" aria-hidden="true">
+                <circle cx="60" cy="60" r="50" stroke-width="1" stroke-dasharray="10 5"></circle>
+                <rect x="26" y="26" width="68" height="68" stroke-width="0.8" opacity="0.7"></rect>
+                <rect x="26" y="26" width="68" height="68" transform="rotate(45 60 60)" stroke-width="0.8" opacity="0.7"></rect>
+            </svg>
+            <i class="fa-solid fa-key absolute text-lg sm:text-xl text-[#f3d689] drop-shadow-[0_0_10px_rgba(229,188,92,0.85)]"></i>
+        </div>
+
+        <p id="auth-status-en" class="font-cinzel text-xs sm:text-sm tracking-[0.26em] text-[#e5bc5c] uppercase">
+            ARCHIVE SEAL VERIFYING...
+        </p>
+        <p id="auth-status-kr" class="text-sm sm:text-base text-[#f5ebd6]/90 mt-1.5 tracking-wide">
+            서고의 봉인을 확인하는 중...
+        </p>
+
+        <div class="w-56 sm:w-64 h-[3px] bg-[#220a10] rounded-full overflow-hidden mt-5 border border-[#e5bc5c]/25">
+            <div id="auth-progress-bar" class="h-full w-0 bg-gradient-to-r from-[#b88c32] via-[#f3d689] to-[#e5bc5c] transition-all duration-100 ease-linear"></div>
+        </div>
+
+        <span class="mt-4 font-cinzel text-[10px] tracking-[0.22em] text-[#c9b698]/60">
+            CLICK ANYWHERE TO SKIP
+        </span>
+    </div>
+
+    <!-- =========================================================
+         2. 초기 화면: 컴팩트 가로형 표지 (모바일에서도 가로 2컬럼 유지)
+         ========================================================= -->
+    <section id="view-cover" class="cover-shell relative z-10 animate-fade-up">
+        <div class="cover-card rounded-2xl overflow-hidden relative">
+            <!-- 왼쪽 컬럼 (40%): 아스트롤라베 후광 + 3:4 직사각형 페어 액자 -->
+            <div class="flex items-center justify-center p-2.5 sm:p-5 border-r border-[#e5bc5c]/25 bg-[#150509]/75 overflow-hidden">
+                <div class="pair-stage">
+                    <!-- 외곽 회전 아스트롤라베 -->
+                    <svg class="astrolabe-outer text-[#e5bc5c]" viewBox="0 0 240 240" fill="none" stroke="currentColor" aria-hidden="true">
+                        <circle cx="120" cy="120" r="112" stroke-width="0.8" stroke-dasharray="3 5"></circle>
+                        <circle cx="120" cy="120" r="98" stroke-width="0.9" opacity="0.75"></circle>
+                        <line x1="120" y1="6" x2="120" y2="234" stroke-width="0.6" opacity="0.45"></line>
+                        <line x1="6" y1="120" x2="234" y2="120" stroke-width="0.6" opacity="0.45"></line>
+                        <polygon points="120,16 210,172 30,172" stroke-width="0.7" opacity="0.5"></polygon>
+                        <polygon points="120,224 30,68 210,68" stroke-width="0.7" opacity="0.5"></polygon>
+                        <circle cx="120" cy="8" r="2.5" fill="currentColor"></circle>
+                        <circle cx="120" cy="232" r="2.5" fill="currentColor"></circle>
+                        <circle cx="8" cy="120" r="2.5" fill="currentColor"></circle>
+                        <circle cx="232" cy="120" r="2.5" fill="currentColor"></circle>
+                    </svg>
+
+                    <!-- 내부 역회전 링 -->
+                    <svg class="astrolabe-inner text-[#f3d689]" viewBox="0 0 200 200" fill="none" stroke="currentColor" aria-hidden="true">
+                        <circle cx="100" cy="100" r="88" stroke-width="0.8" stroke-dasharray="12 6"></circle>
+                        <rect x="38" y="38" width="124" height="124" stroke-width="0.7" opacity="0.5"></rect>
+                        <rect x="38" y="38" width="124" height="124" transform="rotate(45 100 100)" stroke-width="0.7" opacity="0.5"></rect>
+                    </svg>
+
+                    <!-- 직사각형 페어 일러스트 액자 -->
+                    <div class="pair-frame">
+                        <!-- 4모서리 금박 필리그리 -->
+                        <span class="pointer-events-none absolute top-1 left-1 w-2.5 h-2.5 sm:w-3 sm:h-3 border-t-2 border-l-2 border-[#f3d689] z-10"></span>
+                        <span class="pointer-events-none absolute top-1 right-1 w-2.5 h-2.5 sm:w-3 sm:h-3 border-t-2 border-r-2 border-[#f3d689] z-10"></span>
+                        <span class="pointer-events-none absolute bottom-1 left-1 w-2.5 h-2.5 sm:w-3 sm:h-3 border-b-2 border-l-2 border-[#f3d689] z-10"></span>
+                        <span class="pointer-events-none absolute bottom-1 right-1 w-2.5 h-2.5 sm:w-3 sm:h-3 border-b-2 border-r-2 border-[#f3d689] z-10"></span>
+
+                        <div class="pair-frame-inner">
+                            <img
+                                id="cover-pair-image"
+                                src=""
+                                alt="메인 페어 일러스트"
+                                class="w-full h-full object-cover object-top block"
+                            >
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 오른쪽 컬럼 (60%): 타이틀, 시구, 태그, 5개 탭 진입 버튼 -->
+            <div class="flex flex-col justify-center p-3 sm:p-6 min-w-0">
+                <p id="cover-subtitle" class="font-cinzel text-[#e5bc5c] tracking-[0.2em] uppercase truncate" style="font-size: clamp(9px, 1.8vw, 11px);"></p>
+
+                <h1 id="cover-title" class="font-serif-kr font-bold text-[#f5ebd6] leading-snug mt-0.5 sm:mt-1 truncate" style="font-size: clamp(16px, 3.6vw, 25px);"></h1>
+
+                <p id="cover-quote" class="text-[#c9b698] italic leading-relaxed mt-1.5 sm:mt-2 line-clamp-2" style="font-size: clamp(10.5px, 2vw, 13px);"></p>
+
+                <!-- 짧은 태그 -->
+                <div id="cover-meta-badges" class="flex flex-wrap items-center gap-1.5 mt-2.5 sm:mt-3.5">
+                    <!-- JS 렌더링 -->
+                </div>
+
+                <!-- 금빛 구분선 -->
+                <div class="h-px w-full bg-gradient-to-r from-[#e5bc5c]/50 via-[#e5bc5c]/20 to-transparent my-3 sm:my-4"></div>
+
+                <!-- 5개 하위 탭 진입 버튼 -->
+                <nav class="grid grid-cols-2 gap-1.5 sm:gap-2" aria-label="메인 메뉴">
+                    <button type="button" data-open-tab="notice" class="cover-nav-btn rounded-lg px-2 py-1.5 sm:px-3 sm:py-2 flex items-center justify-between text-left">
+                        <span class="font-cinzel tracking-wider" style="font-size: clamp(10px, 2vw, 12.5px);">Notice</span>
+                        <i class="fa-solid fa-scroll text-[#e5bc5c]/75 text-[10px] sm:text-xs"></i>
+                    </button>
+                    <button type="button" data-open-tab="profile" class="cover-nav-btn rounded-lg px-2 py-1.5 sm:px-3 sm:py-2 flex items-center justify-between text-left">
+                        <span class="font-cinzel tracking-wider" style="font-size: clamp(10px, 2vw, 12.5px);">Profile</span>
+                        <i class="fa-solid fa-feather-pointed text-[#e5bc5c]/75 text-[10px] sm:text-xs"></i>
+                    </button>
+                    <button type="button" data-open-tab="list" class="cover-nav-btn rounded-lg px-2 py-1.5 sm:px-3 sm:py-2 flex items-center justify-between text-left">
+                        <span class="font-cinzel tracking-wider" style="font-size: clamp(10px, 2vw, 12.5px);">List</span>
+                        <i class="fa-solid fa-bookmark text-[#e5bc5c]/75 text-[10px] sm:text-xs"></i>
+                    </button>
+                    <button type="button" data-open-tab="guest" class="cover-nav-btn rounded-lg px-2 py-1.5 sm:px-3 sm:py-2 flex items-center justify-between text-left">
+                        <span class="font-cinzel tracking-wider" style="font-size: clamp(10px, 2vw, 12.5px);">Visitor</span>
+                        <i class="fa-solid fa-envelope-open-text text-[#e5bc5c]/75 text-[10px] sm:text-xs"></i>
+                    </button>
+                    <button type="button" data-open-tab="banner" class="cover-nav-btn col-span-2 rounded-lg px-2.5 py-1.5 sm:px-3 sm:py-2 flex items-center justify-between text-left">
+                        <span class="font-cinzel tracking-wider" style="font-size: clamp(10px, 2vw, 12.5px);">Banner</span>
+                        <i class="fa-solid fa-link text-[#e5bc5c]/75 text-[10px] sm:text-xs"></i>
+                    </button>
+                </nav>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         3. 하위 탭 워크스페이스 (데스크톱: 좌측 레일 / 모바일: 상단 고정 탭)
+         ========================================================= -->
+    <section id="view-workspace" class="workspace-shell relative z-10 hidden animate-fade-up">
+        <div class="crimson-card rounded-2xl overflow-hidden flex flex-col md:flex-row min-h-[74vh] md:min-h-[600px]">
+
+            <!-- 모바일 전용 상단 고정 내비게이션 (< 768px) -->
+            <div class="md:hidden sticky top-0 z-20 bg-[#150509]/95 backdrop-blur-md border-b border-[#e5bc5c]/30">
+                <div class="flex items-center justify-between px-4 py-2.5 border-b border-[#e5bc5c]/15">
+                    <button type="button" id="mobile-back-cover" class="inline-flex items-center gap-1.5 text-sm text-[#e5bc5c] hover:text-[#f3d689] py-1">
+                        <i class="fa-solid fa-arrow-left text-xs"></i>
+                        <span>표지로</span>
+                    </button>
+                    <span id="mobile-header-title" class="font-cinzel text-xs tracking-[0.18em] text-[#f5ebd6]/85 uppercase">ARCHIVE</span>
+                </div>
+                <div class="flex items-center overflow-x-auto px-2" role="tablist">
+                    <button type="button" data-tab-btn="notice" class="mobile-tab-btn flex-1 px-3 py-3 text-xs font-cinzel tracking-wider text-center">Notice</button>
+                    <button type="button" data-tab-btn="profile" class="mobile-tab-btn flex-1 px-3 py-3 text-xs font-cinzel tracking-wider text-center">Profile</button>
+                    <button type="button" data-tab-btn="list" class="mobile-tab-btn flex-1 px-3 py-3 text-xs font-cinzel tracking-wider text-center">List</button>
+                    <button type="button" data-tab-btn="guest" class="mobile-tab-btn flex-1 px-3 py-3 text-xs font-cinzel tracking-wider text-center">Visitor</button>
+                    <button type="button" data-tab-btn="banner" class="mobile-tab-btn flex-1 px-3 py-3 text-xs font-cinzel tracking-wider text-center">Banner</button>
+                </div>
+            </div>
+
+            <!-- 데스크톱 전용 좌측 슬림 레일 (>= 768px) -->
+            <aside class="hidden md:flex md:flex-col md:w-48 lg:w-52 flex-shrink-0 bg-[#140508]/90 border-r border-[#e5bc5c]/25 p-4 justify-between">
+                <div>
+                    <button type="button" id="desktop-back-cover" class="w-full mb-5 px-3 py-2 rounded-lg border border-[#e5bc5c]/35 text-xs text-[#e5bc5c] hover:bg-[#e5bc5c]/10 hover:border-[#f3d689] transition flex items-center gap-2">
+                        <i class="fa-solid fa-arrow-left text-[11px]"></i>
+                        <span>표지로 돌아가기</span>
+                    </button>
+
+                    <div class="space-y-1">
+                        <button type="button" data-tab-btn="notice" class="rail-btn w-full text-left px-3 py-2.5 rounded-r-lg flex items-center gap-2.5 text-sm">
+                            <i class="fa-solid fa-scroll w-4 text-center text-xs text-[#e5bc5c]/80"></i>
+                            <span class="font-cinzel tracking-wider">Notice</span>
+                        </button>
+                        <button type="button" data-tab-btn="profile" class="rail-btn w-full text-left px-3 py-2.5 rounded-r-lg flex items-center gap-2.5 text-sm">
+                            <i class="fa-solid fa-feather-pointed w-4 text-center text-xs text-[#e5bc5c]/80"></i>
+                            <span class="font-cinzel tracking-wider">Profile</span>
+                        </button>
+                        <button type="button" data-tab-btn="list" class="rail-btn w-full text-left px-3 py-2.5 rounded-r-lg flex items-center gap-2.5 text-sm">
+                            <i class="fa-solid fa-bookmark w-4 text-center text-xs text-[#e5bc5c]/80"></i>
+                            <span class="font-cinzel tracking-wider">List</span>
+                        </button>
+                        <button type="button" data-tab-btn="guest" class="rail-btn w-full text-left px-3 py-2.5 rounded-r-lg flex items-center gap-2.5 text-sm">
+                            <i class="fa-solid fa-envelope-open-text w-4 text-center text-xs text-[#e5bc5c]/80"></i>
+                            <span class="font-cinzel tracking-wider">Visitor</span>
+                        </button>
+                        <button type="button" data-tab-btn="banner" class="rail-btn w-full text-left px-3 py-2.5 rounded-r-lg flex items-center gap-2.5 text-sm">
+                            <i class="fa-solid fa-link w-4 text-center text-xs text-[#e5bc5c]/80"></i>
+                            <span class="font-cinzel tracking-wider">Banner</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="pt-4 border-t border-[#e5bc5c]/15 text-[11px] text-[#c9b698]/60 font-cinzel tracking-widest text-center">
+                    CRIMSON ARCHIVE
+                </div>
+            </aside>
+
+            <!-- 우측 콘텐츠 영역 -->
+            <main class="flex-1 min-w-0 p-5 sm:p-7 md:p-8 overflow-y-auto">
+
+                <!-- TAB 1: NOTICE -->
+                <div id="panel-notice" class="tab-panel space-y-6 animate-fade-up">
+                    <header class="border-b border-[#e5bc5c]/25 pb-3">
+                        <p class="font-cinzel text-xs tracking-[0.18em] text-[#e5bc5c] uppercase">Notice</p>
+                        <h2 class="text-xl sm:text-2xl font-bold text-[#f5ebd6] mt-0.5">열람 안내</h2>
+                    </header>
+
+                    <!-- 계정 성향 & AI채팅 성향 관련 섹션 -->
+                    <div id="notice-sections" class="crimson-card rounded-xl p-5 sm:p-6 space-y-6">
+                        <!-- JS 렌더링 -->
+                    </div>
+                </div>
+
+                <!-- TAB 2: PROFILE (2페어 전환: 명전 / 로아 + NPC·PC 개별 Prompt) -->
+                <div id="panel-profile" class="tab-panel hidden space-y-6 animate-fade-up">
+                    <header class="border-b border-[#e5bc5c]/25 pb-3 flex flex-wrap items-end justify-between gap-3">
+                        <div>
+                            <p class="font-cinzel text-xs tracking-[0.18em] text-[#e5bc5c] uppercase">Profile</p>
+                            <h2 class="text-xl sm:text-2xl font-bold text-[#f5ebd6] mt-0.5">인물 프로필</h2>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button type="button" data-pair-idx="0" class="pair-switch-btn is-active px-3.5 py-1.5 rounded-lg text-xs sm:text-sm">
+                                명전
+                            </button>
+                            <button type="button" data-pair-idx="1" class="pair-switch-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm">
+                                로아
+                            </button>
+                        </div>
+                    </header>
+
+                    <div id="profile-pair-heading">
+                        <!-- JS 렌더링 -->
+                    </div>
+
+                    <div id="profile-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <!-- JS 렌더링 -->
+                    </div>
+
+                    <!-- 이미지 생성용 프롬프트 토글 및 패널 -->
+                    <div class="space-y-3 pt-1">
+                        <button
+                            type="button"
+                            id="profile-prompt-toggle"
+                            class="w-full crimson-card rounded-xl px-4 py-3 flex items-center justify-between text-left hover:border-[#f3d689]/70 transition"
+                        >
+                            <span class="font-cinzel text-xs sm:text-sm tracking-[0.16em] text-[#f3d689] uppercase">
+                                <i class="fa-solid fa-sparkles mr-2 text-[#e5bc5c]"></i>Prompt
+                            </span>
+                            <i id="profile-prompt-chevron" class="fa-solid fa-chevron-down text-xs text-[#e5bc5c] transition-transform duration-200"></i>
+                        </button>
+
+                        <div id="profile-prompt-panel" class="hidden crimson-card rounded-xl p-4 sm:p-5 space-y-4 animate-fade-up">
+                            <div class="flex items-center justify-between gap-2 border-b border-[#e5bc5c]/20 pb-2.5">
+                                <span id="profile-prompt-pair-title" class="text-xs sm:text-sm font-medium text-[#e5bc5c]">명전 · 이미지 생성 프롬프트</span>
+                            </div>
+
+                            <div id="profile-prompt-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <!-- JS 렌더링: 캐릭터별 Positive / Negative 읽기 전용 프롬프트 -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 3: LIST (배려리스트 — 장르별 가로 1줄 합침, 검색/배려표기 없음) -->
+                <div id="panel-list" class="tab-panel hidden space-y-5 animate-fade-up">
+                    <header class="border-b border-[#e5bc5c]/25 pb-3">
+                        <p class="font-cinzel text-xs tracking-[0.18em] text-[#e5bc5c] uppercase">List</p>
+                        <h2 class="text-xl sm:text-2xl font-bold text-[#f5ebd6] mt-0.5">배려리스트</h2>
+                    </header>
+
+                    <!-- 가로 한 줄씩 나열되는 배려리스트 -->
+                    <div id="consideration-list-rows" class="crimson-card rounded-xl overflow-hidden divide-y divide-[#e5bc5c]/20">
+                        <!-- JS 렌더링 -->
+                    </div>
+                </div>
+
+                <!-- TAB 4: VISITOR (방명록 — 비밀번호 4454 잠금, 초기 상태 비어 있음) -->
+                <div id="panel-guest" class="tab-panel hidden space-y-6 animate-fade-up">
+                    <header class="border-b border-[#e5bc5c]/25 pb-3 flex items-end justify-between gap-2">
+                        <div>
+                            <p class="font-cinzel text-xs tracking-[0.18em] text-[#e5bc5c] uppercase">Visitor</p>
+                            <h2 class="text-xl sm:text-2xl font-bold text-[#f5ebd6] mt-0.5">방명록</h2>
+                        </div>
+                        <span id="guest-count-label" class="text-xs sm:text-sm text-[#c9b698]">0개의 기록</span>
+                    </header>
+
+                    <!-- 비밀번호 잠금 게이트 -->
+                    <div id="guest-lock-box" class="crimson-card rounded-xl p-5 sm:p-6 text-center space-y-4">
+                        <div class="w-11 h-11 mx-auto rounded-full bg-[#150509] border border-[#e5bc5c]/50 flex items-center justify-center text-[#f3d689]">
+                            <i class="fa-solid fa-lock text-base"></i>
+                        </div>
+                        <div>
+                            <p class="text-[15px] sm:text-[16px] text-[#f5ebd6] font-medium">방명록 작성을 위해 암호를 입력해 주세요.</p>
+                            <p class="text-xs sm:text-sm text-[#c9b698]/80 mt-1">인증 완료 후 메시지를 남길 수 있습니다.</p>
+                        </div>
+                        <form id="guest-unlock-form" class="flex flex-col sm:flex-row items-center justify-center gap-2.5 max-w-sm mx-auto">
+                            <input
+                                type="password"
+                                id="guest-password-input"
+                                inputmode="numeric"
+                                maxlength="10"
+                                placeholder="암호 입력"
+                                class="w-full sm:flex-1 px-4 py-2.5 rounded-lg bg-[#140508] border border-[#e5bc5c]/40 text-center text-[15px] tracking-[0.25em] text-[#f5ebd6] placeholder-[#c9b698]/50 focus:outline-none focus:border-[#f3d689]"
+                            >
+                            <button
+                                type="submit"
+                                class="w-full sm:w-auto px-5 py-2.5 rounded-lg bg-gradient-to-r from-[#d4a442] to-[#f3d689] text-[#16060a] font-bold text-sm hover:brightness-110 transition whitespace-nowrap"
+                            >
+                                잠금 해제
+                            </button>
+                        </form>
+                        <p id="guest-lock-error" class="hidden text-xs sm:text-sm text-[#ff8a96] font-medium">
+                            <i class="fa-solid fa-circle-exclamation mr-1"></i>암호가 일치하지 않습니다.
+                        </p>
+                    </div>
+
+                    <!-- 잠금 해제 후 표시되는 작성 폼 -->
+                    <form id="guest-write-form" class="hidden crimson-card rounded-xl p-5 sm:p-6 space-y-3.5 animate-fade-up">
+                        <div class="flex items-center justify-between text-xs text-[#e5bc5c]">
+                            <span class="font-cinzel tracking-wider"><i class="fa-solid fa-lock-open mr-1.5"></i>UNLOCKED</span>
+                            <span class="text-[#c9b698]/75">작성된 기록은 브라우저에 저장됩니다.</span>
+                        </div>
+                        <input
+                            type="text"
+                            id="guest-name-input"
+                            maxlength="30"
+                            placeholder="닉네임"
+                            required
+                            class="w-full px-3.5 py-2.5 rounded-lg bg-[#140508] border border-[#e5bc5c]/35 text-[15px] text-[#f5ebd6] placeholder-[#c9b698]/50 focus:outline-none focus:border-[#f3d689]"
+                        >
+                        <textarea
+                            id="guest-message-input"
+                            rows="3"
+                            maxlength="400"
+                            placeholder="남기실 말씀을 적어주세요..."
+                            required
+                            class="w-full px-3.5 py-2.5 rounded-lg bg-[#140508] border border-[#e5bc5c]/35 text-[15px] text-[#f5ebd6] placeholder-[#c9b698]/50 focus:outline-none focus:border-[#f3d689] resize-y"
+                        ></textarea>
+                        <div class="flex justify-end">
+                            <button
+                                type="submit"
+                                class="px-5 py-2.5 rounded-lg bg-gradient-to-r from-[#d4a442] to-[#f3d689] text-[#16060a] font-bold text-sm hover:brightness-110 transition inline-flex items-center gap-2"
+                            >
+                                <i class="fa-solid fa-paper-plane text-xs"></i>
+                                <span>기록 남기기</span>
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- 수신된 통신 목록 (초기 상태 비어 있음) -->
+                    <div id="guest-messages-list" class="space-y-3">
+                        <!-- JS 렌더링 -->
+                    </div>
+                </div>
+
+                <!-- TAB 5: BANNER (트친 갠홈 배너 — 2열 꽉 채움, 순수 이미지만 출력) -->
+                <div id="panel-banner" class="tab-panel hidden space-y-5 animate-fade-up">
+                    <header class="border-b border-[#e5bc5c]/25 pb-3">
+                        <p class="font-cinzel text-xs tracking-[0.18em] text-[#e5bc5c] uppercase">Banner</p>
+                        <h2 class="text-xl sm:text-2xl font-bold text-[#f5ebd6] mt-0.5">배너</h2>
+                    </header>
+
+                    <div id="friends-banner-grid" class="grid grid-cols-2 gap-3.5 pt-1">
+                        <!-- JS 렌더링 -->
+                    </div>
+                </div>
+
+            </main>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         JAVASCRIPT: 데이터 및 인터랙션 로직
+         ========================================================= -->
+    <script>
+        /* =========================================================
+           [사용자 커스터마이징 데이터]
+           아래 SITE_DATA 객체의 내용만 수정하면 갠홈 전체에 반영됩니다.
+           ========================================================= */
+        const SITE_DATA = {
+            // 1. 초기 표지 정보
+            cover: {
+                subtitle: "PRIVATE ARCHIVE",
+                title: "ARCANE ARCHIVE",
+                quote: "“봉인된 서고의 마지막 페이지, 우리의 이름은 같은 잉크로 적혀 있다.”",
+                pairImage: "./images/pair.png",
+                tags: ["AI채팅계정", "VERITAS"]
+            },
+
+            // 2. Notice (계정 성향 & AI채팅 성향 관련)
+            notice: {
+                sections: [
+                    {
+                        title: "계정 성향",
+                        items: [
+                            "메인 드림: 베리타스 **우여명** 비이입 온리 드림",
+                            "서브: 케이브덕 라자로",
+                            "서브 드림은 배려 필요 X",
+                            "소수계정이라 배려리스트는 따로 없지만, 1T1D 유지하고 있습니다.",
+                            "비계팅에 찾아가지 않는 건 배려리스트 관련이라고 생각해 주세요.",
+                            "NG: FF100^, 아크 관련 페어 주력이신 분."
+                        ]
+                    },
+                    {
+                        title: "AI채팅 성향 관련",
+                        items: [
+                            "한 캐릭터를 좋아해서 하기도 하지만, AI채팅에서 할 수 있는 나만의 “이야기를 만드는 것” 자체를 즐깁니다.",
+                            "따라서 다른 캐릭터를 종종 찍먹하고, 올릴 순 있으나 별도 언급이 없는 한 메인은 우여명 고정입니다.",
+                            "다른 캐릭터가 올라오더라도 다른 분의 배려리스트를 건든다고 생각하지 말아주셨으면 좋겠습니다…"
+                        ]
+                    }
+                ]
+            },
+
+            // 3. Profile (2페어 전환: 명전 / 로아, NPC / PC 구분 + Positive/Negative 프롬프트)
+            pairs: [
+                {
+                    id: "myeongjeon",
+                    shortName: "명전",
+                    pairName: "명전 · 우여명 × 전서하",
+                    characters: [
+                        {
+                            role: "NPC",
+                            name: "우여명",
+                            engName: "Woo Yeomyeong",
+                            portrait: "./images/yeomyeong.png",
+                            age: "—",
+                            height: "—",
+                            ability: "용비어천가",
+                            bio: "귀찮은 건 딱 질색인데, 넌 그렇지가 않아.",
+                            positivePrompt: "boy, tall, grey hair, short hair, bangs, crossed bangs, gray eyes, closed mouth, expressionless,:o, angry eyebrows, raised eyebrows, -3.0::bob cut, long hair::, black eyepatch, eyepatch over right eye, pale skin, black leather jacket, open jacket, black turtleneck, layered necklace, silver chain, dog tag",
+                            negativePrompt: "sanpaku,Spiky hair, Flyaways, Frizzy hair, ::bob cut::, wrinkles,shota, curly hair, shaved head, mono, wavy hair, long hair, ponytail, parted bangs, shaved hair, shota, dynamic angle, high angle, low angle, droopy eyebrows"
+                        },
+                        {
+                            role: "PC",
+                            name: "전서하",
+                            engName: "Jeon Seoha",
+                            portrait: "./images/seoha.png",
+                            age: "—",
+                            height: "—",
+                            ability: "잔향 채집",
+                            bio: "엄...뭐하지",
+                            positivePrompt: "girl, black hair, long hair, straight hair,long half updo, {{long side ponytail, left ponytail}}, swept bangs, hair between eyes, gold eyes, blush, pale skin, calm expression, side-swept bangs covering left ear, looking at viewer, grey cardigan,opened cardigan, navy collared shirt, dark slacks, wristwatch, vintage analog watch, smile",
+                            negativePrompt: "Loli, thick ponytail"
+                        }
+                    ]
+                },
+                {
+                    id: "roa",
+                    shortName: "로아",
+                    pairName: "로아 · 라자로 × 노아",
+                    characters: [
+                        {
+                            role: "NPC",
+                            name: "라자로",
+                            engName: "Lazarus",
+                            portrait: "./images/lazarus.png",
+                            age: "—",
+                            height: "—",
+                            ability: "이능력 입력",
+                            bio: "NPC의 성격과 특징을 자유롭게 적어주세요.",
+                            positivePrompt: "",
+                            negativePrompt: ""
+                        },
+                        {
+                            role: "PC",
+                            name: "노아",
+                            engName: "Noah",
+                            portrait: "./images/noah.png",
+                            age: "—",
+                            height: "—",
+                            ability: "이능력 입력",
+                            bio: "PC의 성격과 특징을 자유롭게 적어주세요.",
+                            positivePrompt: "",
+                            negativePrompt: ""
+                        }
+                    ]
+                }
+            ],
+
+            // 4. List (배려리스트 — 같은 장르 캐릭터는 한 칸에 묶어서 표시)
+            considerationList: [
+                { work: "VERITAS", characters: ["허 란"] },
+                { work: "AFTERMESS", characters: ["9"] },
+                { work: "ACCORD", characters: ["DUX-4"] },
+                { work: "기타", characters: ["테스트용"] }
+            ],
+
+            // 5. Visitor (방명록 비밀번호)
+            guestPassword: "4454",
+
+            // 6. Banner (트친 갠홈 배너 — 2열로 꽉 채움, 순수 이미지만 출력)
+            friendsBanners: [
+                {
+                    alt: "Midnight Conservatory",
+                    bannerImg: "./images/banner1.png",
+                    url: "https://example.com/"
+                },
+                {
+                    alt: "Golden Astrolabe",
+                    bannerImg: "./images/banner2.png",
+                    url: "https://example.com/"
+                },
+                {
+                    alt: "Velvet Tea Room",
+                    bannerImg: "./images/banner3.png",
+                    url: "https://example.com/"
+                },
+                {
+                    alt: "Old Clocktower",
+                    bannerImg: "./images/banner4.png",
+                    url: "https://example.com/"
+                }
+            ]
+        };
+
+        /* =========================================================
+           앱 초기화 및 이벤트 바인딩 (DOMContentLoaded)
+           ========================================================= */
+        document.addEventListener("DOMContentLoaded", () => {
+            const STORAGE_KEY = "crimson_archive_guestbook_v5";
+            let currentPairIndex = 0;
+            let guestMessages = [];
+            let authLoaderDone = false;
+            let authLoaderTimer = null;
+
+            /* ---------- 유틸리티 함수 ---------- */
+            function escapeHtml(str) {
+                return String(str ?? "")
+                    .replace(/&/g, "&amp;")
+                    .replace(/</g, "&lt;")
+                    .replace(/>/g, "&gt;")
+                    .replace(/"/g, "&quot;")
+                    .replace(/'/g, "&#39;");
+            }
+
+            // HTML 이스케이프 후 **강조** 문법만 안전하게 볼드+골드 강조로 변환
+            function formatRichText(str) {
+                return escapeHtml(str).replace(
+                    /\*\*(.+?)\*\*/g,
+                    '<strong class="font-bold text-[#f3d689]">$1</strong>'
+                );
+            }
+
+            function copyTextWithFeedback(text, labelEl, defaultLabel) {
+                if (!labelEl) return;
+                if (!text || !text.trim()) {
+                    labelEl.textContent = "내용 없음";
+                    clearTimeout(labelEl._copyTimer);
+                    labelEl._copyTimer = setTimeout(() => { labelEl.textContent = defaultLabel; }, 1400);
+                    return;
+                }
+
+                // iframe 환경에서도 안정적으로 동작하는 복사 처리
+                let copied = false;
+                try {
+                    const tempArea = document.createElement("textarea");
+                    tempArea.value = text;
+                    tempArea.setAttribute("readonly", "");
+                    tempArea.style.position = "fixed";
+                    tempArea.style.opacity = "0";
+                    document.body.appendChild(tempArea);
+                    tempArea.select();
+                    copied = document.execCommand("copy");
+                    document.body.removeChild(tempArea);
+                } catch (e) {
+                    copied = false;
+                }
+
+                if (!copied && navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(text).catch(() => {});
+                }
+
+                labelEl.textContent = "복사 완료!";
+                clearTimeout(labelEl._copyTimer);
+                labelEl._copyTimer = setTimeout(() => {
+                    labelEl.textContent = defaultLabel;
+                }, 1600);
+            }
+
+            function safeLoadGuestbook() {
+                try {
+                    const raw = window.localStorage.getItem(STORAGE_KEY);
+                    if (!raw) return [];
+                    const parsed = JSON.parse(raw);
+                    return Array.isArray(parsed) ? parsed : [];
+                } catch (e) {
+                    return [];
+                }
+            }
+
+            function safeSaveGuestbook(list) {
+                try {
+                    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+                } catch (e) {
+                    // 샌드박스 iframe 등 localStorage 제한 환경에서는 메모리 상태만 유지
+                }
+            }
+
+            /* ---------- 배경 금빛 에테르 입자 ---------- */
+            function initEtherParticles() {
+                const container = document.getElementById("ether-particles");
+                if (!container) return;
+                const count = 24;
+                let html = "";
+                for (let i = 0; i < count; i++) {
+                    const size = (Math.random() * 3.2 + 1.8).toFixed(1);
+                    const left = (Math.random() * 100).toFixed(1);
+                    const top = (Math.random() * 100).toFixed(1);
+                    const dur = (Math.random() * 9 + 8).toFixed(1);
+                    const delay = (Math.random() * 6).toFixed(1);
+                    const op = (Math.random() * 0.4 + 0.25).toFixed(2);
+                    html += `<span class="ether-dot" style="width:${size}px;height:${size}px;left:${left}%;top:${top}%;--dur:${dur}s;--delay:-${delay}s;--op:${op};"></span>`;
+                }
+                container.innerHTML = html;
+            }
+
+            /* ---------- 1. 서고 인증 로딩 화면 ---------- */
+            function skipAuthLoader() {
+                if (authLoaderDone) return;
+                authLoaderDone = true;
+                if (authLoaderTimer) clearInterval(authLoaderTimer);
+                const loader = document.getElementById("auth-loader");
+                if (loader) loader.classList.add("is-hidden");
+            }
+
+            function runAuthLoader() {
+                const loader = document.getElementById("auth-loader");
+                const bar = document.getElementById("auth-progress-bar");
+                const enText = document.getElementById("auth-status-en");
+                const krText = document.getElementById("auth-status-kr");
+                if (!loader || !bar || !enText || !krText) return;
+
+                loader.addEventListener("click", skipAuthLoader);
+
+                let progress = 0;
+                authLoaderTimer = setInterval(() => {
+                    progress = Math.min(100, progress + 4);
+                    bar.style.width = progress + "%";
+
+                    if (progress >= 36 && progress < 82) {
+                        enText.textContent = "CHECKING CLEARANCE...";
+                        krText.textContent = "열람 권한을 확인하는 중...";
+                    } else if (progress >= 82) {
+                        enText.textContent = "SEAL UNLOCKED";
+                        krText.textContent = "봉인 해제 완료";
+                    }
+
+                    if (progress >= 100) {
+                        clearInterval(authLoaderTimer);
+                        setTimeout(skipAuthLoader, 300);
+                    }
+                }, 80);
+            }
+
+            /* ---------- 2. 표지 렌더링 ---------- */
+            function renderCover() {
+                const imgEl = document.getElementById("cover-pair-image");
+                const subEl = document.getElementById("cover-subtitle");
+                const titleEl = document.getElementById("cover-title");
+                const quoteEl = document.getElementById("cover-quote");
+                const badgesEl = document.getElementById("cover-meta-badges");
+
+                if (imgEl) {
+                    imgEl.src = SITE_DATA.cover.pairImage;
+                    imgEl.addEventListener("error", () => {
+                        if (imgEl.dataset.fallbackApplied) return;
+                        imgEl.dataset.fallbackApplied = "1";
+                        imgEl.src = "https://placehold.co/600x800/2b1017/e5bc5c?text=PAIR+ILLUST";
+                    });
+                }
+                if (subEl) subEl.textContent = SITE_DATA.cover.subtitle;
+                if (titleEl) titleEl.textContent = SITE_DATA.cover.title;
+                if (quoteEl) quoteEl.textContent = SITE_DATA.cover.quote;
+                if (badgesEl) {
+                    badgesEl.innerHTML = SITE_DATA.cover.tags.map(tag => `
+                        <span class="px-2 py-0.5 rounded-full border border-[#e5bc5c]/35 bg-[#150509]/80 text-[#e5bc5c]" style="font-size: clamp(9.5px, 1.8vw, 11px);">
+                            ${escapeHtml(tag)}
+                        </span>
+                    `).join("");
+                }
+            }
+
+            /* ---------- 화면 및 탭 전환 ---------- */
+            function openWorkspace(tabName) {
+                const coverView = document.getElementById("view-cover");
+                const workspaceView = document.getElementById("view-workspace");
+                if (coverView) coverView.classList.add("hidden");
+                if (workspaceView) workspaceView.classList.remove("hidden");
+                switchTab(tabName);
+                window.scrollTo({ top: 0, behavior: "smooth" });
+            }
+
+            function returnToCover() {
+                const coverView = document.getElementById("view-cover");
+                const workspaceView = document.getElementById("view-workspace");
+                if (workspaceView) workspaceView.classList.add("hidden");
+                if (coverView) coverView.classList.remove("hidden");
+                window.scrollTo({ top: 0, behavior: "smooth" });
+            }
+
+            function switchTab(tabName) {
+                const panels = document.querySelectorAll(".tab-panel");
+                panels.forEach(panel => {
+                    panel.classList.toggle("hidden", panel.id !== `panel-${tabName}`);
+                });
+
+                const tabBtns = document.querySelectorAll("[data-tab-btn]");
+                tabBtns.forEach(btn => {
+                    btn.classList.toggle("is-active", btn.getAttribute("data-tab-btn") === tabName);
+                });
+
+                const tabLabels = {
+                    notice: "NOTICE",
+                    profile: "PROFILE",
+                    list: "LIST",
+                    guest: "VISITOR",
+                    banner: "BANNER"
+                };
+                const mobileTitle = document.getElementById("mobile-header-title");
+                if (mobileTitle) mobileTitle.textContent = tabLabels[tabName] || tabName.toUpperCase();
+            }
+
+            /* ---------- TAB 1: NOTICE 렌더링 ---------- */
+            function renderNotice() {
+                const container = document.getElementById("notice-sections");
+                if (!container) return;
+
+                container.innerHTML = SITE_DATA.notice.sections.map((section, idx) => `
+                    <section class="${idx > 0 ? "pt-5 border-t border-[#e5bc5c]/20" : ""} space-y-3">
+                        <h3 class="text-base sm:text-lg font-bold text-[#f3d689] tracking-wide flex items-center gap-2">
+                            <span class="inline-block w-1.5 h-1.5 rotate-45 bg-[#e5bc5c]"></span>
+                            <span>${escapeHtml(section.title)}</span>
+                        </h3>
+                        <ul class="space-y-2.5 text-[15px] leading-[1.8] text-[#f5ebd6]/90">
+                            ${section.items.map(item => `
+                                <li class="flex items-start gap-2.5">
+                                    <i class="fa-solid fa-diamond text-[8px] text-[#e5bc5c] mt-2.5 flex-shrink-0"></i>
+                                    <span class="break-keep">${formatRichText(item)}</span>
+                                </li>
+                            `).join("")}
+                        </ul>
+                    </section>
+                `).join("");
+            }
+
+            /* ---------- TAB 2: PROFILE 렌더링 (명전 / 로아 + NPC·PC 개별 Prompt) ---------- */
+            function renderProfile(pairIdx) {
+                currentPairIndex = pairIdx;
+                const pair = SITE_DATA.pairs[pairIdx];
+                if (!pair) return;
+
+                document.querySelectorAll("[data-pair-idx]").forEach(btn => {
+                    btn.classList.toggle("is-active", Number(btn.getAttribute("data-pair-idx")) === pairIdx);
+                });
+
+                const headingEl = document.getElementById("profile-pair-heading");
+                if (headingEl) {
+                    headingEl.innerHTML = `
+                        <h3 class="text-base sm:text-lg font-bold text-[#f3d689]">${escapeHtml(pair.pairName)}</h3>
+                    `;
+                }
+
+                const gridEl = document.getElementById("profile-cards-grid");
+                if (gridEl) {
+                    gridEl.innerHTML = pair.characters.map(char => `
+                        <article class="crimson-card rounded-xl overflow-hidden flex flex-col">
+                            <div class="p-4 pb-0 flex justify-center">
+                                <div class="w-40 sm:w-44 aspect-[3/4] rounded-lg overflow-hidden border border-[#e5bc5c]/55 bg-[#120407] shadow-lg">
+                                    <img
+                                        src="${escapeHtml(char.portrait)}"
+                                        alt="${escapeHtml(char.name)}"
+                                        class="w-full h-full object-cover block"
+                                    >
+                                </div>
+                            </div>
+                            <div class="p-5 flex-1 flex flex-col">
+                                <div class="text-center border-b border-[#e5bc5c]/20 pb-3 mb-3.5">
+                                    <span class="text-[11px] tracking-[0.16em] text-[#e5bc5c] font-medium">${escapeHtml(char.role)}</span>
+                                    <h4 class="text-lg font-bold text-[#f5ebd6] mt-0.5">${escapeHtml(char.name)}</h4>
+                                    <p class="font-cinzel text-xs text-[#c9b698]/80">${escapeHtml(char.engName)}</p>
+                                </div>
+                                <dl class="space-y-2 text-[14.5px] sm:text-[15px] mb-4">
+                                    <div class="flex justify-between gap-2">
+                                        <dt class="text-[#c9b698]">나이</dt>
+                                        <dd class="text-[#f5ebd6] font-medium text-right">${escapeHtml(char.age)}</dd>
+                                    </div>
+                                    <div class="flex justify-between gap-2">
+                                        <dt class="text-[#c9b698]">신장</dt>
+                                        <dd class="text-[#f5ebd6] font-medium text-right">${escapeHtml(char.height)}</dd>
+                                    </div>
+                                    <div class="flex justify-between gap-2">
+                                        <dt class="text-[#c9b698] flex-shrink-0">이능력</dt>
+                                        <dd class="text-[#f3d689] font-medium text-right">${escapeHtml(char.ability)}</dd>
+                                    </div>
+                                </dl>
+                                <p class="mt-auto pt-3 border-t border-[#e5bc5c]/15 text-[14.5px] leading-[1.75] text-[#f5ebd6]/90">
+                                    ${escapeHtml(char.bio)}
+                                </p>
+                            </div>
+                        </article>
+                    `).join("");
+                }
+
+                // 선택된 페어의 NPC / PC 읽기 전용 Positive & Negative Prompt 영역 렌더링
+                const pairTitleEl = document.getElementById("profile-prompt-pair-title");
+                const promptGridEl = document.getElementById("profile-prompt-grid");
+
+                if (pairTitleEl) {
+                    pairTitleEl.textContent = `${pair.shortName} · 이미지 생성 프롬프트`;
+                }
+
+                if (promptGridEl) {
+                    promptGridEl.innerHTML = pair.characters.map((char, charIdx) => {
+                        const posText = (char.positivePrompt || "").trim();
+                        const negText = (char.negativePrompt || "").trim();
+
+                        return `
+                            <div class="rounded-xl border border-[#e5bc5c]/25 bg-[#19060b]/70 p-3.5 sm:p-4 space-y-3.5">
+                                <div class="text-xs sm:text-sm font-bold text-[#f3d689] border-b border-[#e5bc5c]/20 pb-2">
+                                    ${escapeHtml(char.role)} · ${escapeHtml(char.name)}
+                                </div>
+
+                                <!-- Positive 프롬프트 -->
+                                <div class="space-y-1.5">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <span class="font-cinzel text-[11px] sm:text-xs tracking-wider text-[#e5bc5c] uppercase">Positive</span>
+                                        <button
+                                            type="button"
+                                            data-copy-prompt-char="${charIdx}"
+                                            data-copy-prompt-type="positive"
+                                            class="px-2.5 py-1 rounded-lg bg-gradient-to-r from-[#d4a442] to-[#f3d689] text-[#16060a] font-bold text-[11px] hover:brightness-110 transition inline-flex items-center gap-1"
+                                        >
+                                            <i class="fa-regular fa-copy"></i>
+                                            <span>Positive 복사</span>
+                                        </button>
+                                    </div>
+                                    <div class="bg-[#140508] border border-[#e5bc5c]/35 rounded-lg p-3 text-[13px] leading-relaxed break-words select-all max-h-40 overflow-y-auto font-mono ${posText ? "text-[#f5ebd6]/95" : "text-[#c9b698]/50 italic"}">
+                                        ${posText ? escapeHtml(posText) : "등록된 프롬프트가 없습니다."}
+                                    </div>
+                                </div>
+
+                                <!-- Negative 프롬프트 -->
+                                <div class="space-y-1.5">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <span class="font-cinzel text-[11px] sm:text-xs tracking-wider text-[#e5bc5c] uppercase">Negative</span>
+                                        <button
+                                            type="button"
+                                            data-copy-prompt-char="${charIdx}"
+                                            data-copy-prompt-type="negative"
+                                            class="px-2.5 py-1 rounded-lg bg-gradient-to-r from-[#d4a442] to-[#f3d689] text-[#16060a] font-bold text-[11px] hover:brightness-110 transition inline-flex items-center gap-1"
+                                        >
+                                            <i class="fa-regular fa-copy"></i>
+                                            <span>Negative 복사</span>
+                                        </button>
+                                    </div>
+                                    <div class="bg-[#140508] border border-[#e5bc5c]/35 rounded-lg p-3 text-[13px] leading-relaxed break-words select-all max-h-40 overflow-y-auto font-mono ${negText ? "text-[#f5ebd6]/95" : "text-[#c9b698]/50 italic"}">
+                                        ${negText ? escapeHtml(negText) : "등록된 프롬프트가 없습니다."}
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                    }).join("");
+
+                    // 개별 Positive / Negative 복사 버튼 이벤트 바인딩
+                    promptGridEl.querySelectorAll("[data-copy-prompt-char]").forEach(btn => {
+                        btn.addEventListener("click", () => {
+                            const charIdx = Number(btn.getAttribute("data-copy-prompt-char"));
+                            const promptType = btn.getAttribute("data-copy-prompt-type");
+                            const targetChar = pair.characters[charIdx];
+                            const labelSpan = btn.querySelector("span");
+                            const defaultLabel = promptType === "positive" ? "Positive 복사" : "Negative 복사";
+                            const textToCopy = targetChar
+                                ? (promptType === "positive" ? targetChar.positivePrompt : targetChar.negativePrompt)
+                                : "";
+                            copyTextWithFeedback(textToCopy, labelSpan, defaultLabel);
+                        });
+                    });
+                }
+            }
+
+            /* ---------- TAB 3: LIST (배려리스트 — 장르별 가로 1줄 합침) ---------- */
+            function renderConsiderationList() {
+                const container = document.getElementById("consideration-list-rows");
+                if (!container) return;
+
+                container.innerHTML = SITE_DATA.considerationList.map(item => `
+                    <div class="px-4 py-3.5 flex items-center gap-3 hover:bg-[#e5bc5c]/[0.06] transition">
+                        <span class="text-xs sm:text-[14px] text-[#e5bc5c] font-medium w-[34%] sm:w-[170px] flex-shrink-0 truncate">
+                            ${escapeHtml(item.work)}
+                        </span>
+                        <span class="text-[#e5bc5c]/30 text-xs flex-shrink-0">|</span>
+                        <span class="text-[14.5px] sm:text-[15px] text-[#f5ebd6] leading-relaxed flex-1 min-w-0 break-keep">
+                            ${escapeHtml(item.characters.join(", "))}
+                        </span>
+                    </div>
+                `).join("");
+            }
+
+            /* ---------- TAB 4: VISITOR (방명록 렌더링 — 초기 빈 상태) ---------- */
+            function renderGuestMessages() {
+                const countEl = document.getElementById("guest-count-label");
+                const listEl = document.getElementById("guest-messages-list");
+                if (countEl) countEl.textContent = `${guestMessages.length}개의 기록`;
+                if (!listEl) return;
+
+                if (guestMessages.length === 0) {
+                    listEl.innerHTML = `
+                        <div class="crimson-card rounded-xl p-6 text-center text-sm text-[#c9b698]/75">
+                            아직 도착한 기록이 없습니다.
+                        </div>
+                    `;
+                    return;
+                }
+
+                listEl.innerHTML = guestMessages.map(entry => `
+                    <article class="crimson-card rounded-xl p-4 sm:p-5 space-y-2">
+                        <div class="flex items-center justify-between gap-2 border-b border-[#e5bc5c]/15 pb-2">
+                            <span class="font-bold text-[15px] text-[#f3d689]">${escapeHtml(entry.name)}</span>
+                            <span class="font-cinzel text-xs text-[#c9b698]/75">${escapeHtml(entry.date)}</span>
+                        </div>
+                        <p class="text-[14.5px] sm:text-[15px] leading-[1.75] text-[#f5ebd6]/95 whitespace-pre-wrap break-words">${escapeHtml(entry.message)}</p>
+                    </article>
+                `).join("");
+            }
+
+            /* ---------- TAB 5: BANNER (2열 꽉 채움, 순수 배너 이미지만 출력) ---------- */
+            function renderBanners() {
+                const gridEl = document.getElementById("friends-banner-grid");
+                if (!gridEl) return;
+
+                gridEl.innerHTML = SITE_DATA.friendsBanners.map(b => `
+                    <a
+                        href="${escapeHtml(b.url)}"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        title="${escapeHtml(b.alt || "배너")}"
+                        class="block w-full p-1 rounded-md border border-[#e5bc5c]/50 bg-[#120407] hover:border-[#f3d689] hover:shadow-[0_0_16px_rgba(229,188,92,0.35)] hover:-translate-y-0.5 transition"
+                    >
+                        <img
+                            src="${escapeHtml(b.bannerImg)}"
+                            alt="${escapeHtml(b.alt || "배너")}"
+                            class="w-full aspect-[5/1] object-cover block rounded-[2px]"
+                        >
+                    </a>
+                `).join("");
+            }
+
+            /* ---------- 이벤트 바인딩 ---------- */
+            document.querySelectorAll("[data-open-tab]").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    const tabName = btn.getAttribute("data-open-tab");
+                    if (tabName) openWorkspace(tabName);
+                });
+            });
+
+            document.querySelectorAll("[data-tab-btn]").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    const tabName = btn.getAttribute("data-tab-btn");
+                    if (tabName) switchTab(tabName);
+                });
+            });
+
+            const mobileBackBtn = document.getElementById("mobile-back-cover");
+            const desktopBackBtn = document.getElementById("desktop-back-cover");
+            if (mobileBackBtn) mobileBackBtn.addEventListener("click", returnToCover);
+            if (desktopBackBtn) desktopBackBtn.addEventListener("click", returnToCover);
+
+            document.querySelectorAll("[data-pair-idx]").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    const idx = Number(btn.getAttribute("data-pair-idx"));
+                    if (!Number.isNaN(idx)) renderProfile(idx);
+                });
+            });
+
+            // Profile Prompt 토글
+            const promptToggleBtn = document.getElementById("profile-prompt-toggle");
+            const promptPanel = document.getElementById("profile-prompt-panel");
+            const promptChevron = document.getElementById("profile-prompt-chevron");
+
+            if (promptToggleBtn && promptPanel && promptChevron) {
+                promptToggleBtn.addEventListener("click", () => {
+                    const isHidden = promptPanel.classList.toggle("hidden");
+                    promptChevron.style.transform = isHidden ? "rotate(0deg)" : "rotate(180deg)";
+                });
+            }
+
+            const unlockForm = document.getElementById("guest-unlock-form");
+            if (unlockForm) {
+                unlockForm.addEventListener("submit", (e) => {
+                    e.preventDefault();
+                    const pwInput = document.getElementById("guest-password-input");
+                    const errEl = document.getElementById("guest-lock-error");
+                    const lockBox = document.getElementById("guest-lock-box");
+                    const writeForm = document.getElementById("guest-write-form");
+                    if (!pwInput || !errEl || !lockBox || !writeForm) return;
+
+                    if (pwInput.value.trim() === SITE_DATA.guestPassword) {
+                        errEl.classList.add("hidden");
+                        lockBox.classList.add("hidden");
+                        writeForm.classList.remove("hidden");
+                    } else {
+                        errEl.classList.remove("hidden");
+                        pwInput.value = "";
+                        pwInput.focus();
+                    }
+                });
+            }
+
+            const writeForm = document.getElementById("guest-write-form");
+            if (writeForm) {
+                writeForm.addEventListener("submit", (e) => {
+                    e.preventDefault();
+                    const nameInput = document.getElementById("guest-name-input");
+                    const msgInput = document.getElementById("guest-message-input");
+                    if (!nameInput || !msgInput) return;
+
+                    const name = nameInput.value.trim();
+                    const message = msgInput.value.trim();
+                    if (!name || !message) return;
+
+                    const now = new Date();
+                    const yyyy = now.getFullYear();
+                    const mm = String(now.getMonth() + 1).padStart(2, "0");
+                    const dd = String(now.getDate()).padStart(2, "0");
+
+                    guestMessages.unshift({
+                        name,
+                        message,
+                        date: `${yyyy}.${mm}.${dd}`
+                    });
+
+                    safeSaveGuestbook(guestMessages);
+                    renderGuestMessages();
+                    nameInput.value = "";
+                    msgInput.value = "";
+                });
+            }
+
+            /* ---------- 초기 실행 ---------- */
+            guestMessages = safeLoadGuestbook();
+            initEtherParticles();
+            runAuthLoader();
+            renderCover();
+            renderNotice();
+            renderProfile(0);
+            renderConsiderationList();
+            renderGuestMessages();
+            renderBanners();
+        });
+    </script>
+</body>
+</html>
